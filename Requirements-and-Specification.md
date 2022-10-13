@@ -1,16 +1,7 @@
-# NowSee - Sprint #1 Report
-
 # Requirements and Specification Document
 
+## Document Revision History
 Rev. 1.0 2022-10-13 - Initial version
-
-### SWPP2022 Team 6
-
-Scrum Master : Seoyoon Moon
-
-Minyeong Kim <[kmy17518@snu.ac.kr](kmy17518@snu.ac.kr)>       Cheeun Lim <[ice6880@snu.ac.kr](ice6880@snu.ac.kr)>
-
-Yoonsang Lee <[lysianthus@snu.ac.kr](lysianthus@snu.ac.kr)>       Seoyoon Moon <[mrn538@snu.ac.kr](mrn538@snu.ac.kr)>
 
 ## Description
 
