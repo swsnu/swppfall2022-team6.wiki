@@ -439,5 +439,4 @@ Sprint 5 : Badges + CSS
 ## User Interface Requirements
 
 https://www.figma.com/file/X01Y39TYBB9IOM5uEPZccd/NowSee---Flow-Diagram?node-id=0%3A1
-
-![NowSee - Flow Diagram-ver2.jpg](NowSee%20-%20Sprint%20#1%20Report%207c2fcc6b16e74d5f87a89f48496d685d/NowSee_-_Flow_Diagram-ver2.jpg)
+![NowSee_-_Flow_Diagram-ver2](https://user-images.githubusercontent.com/68627571/195492057-56d87fcd-6f2e-4f28-8401-41947d360a4d.jpg)
