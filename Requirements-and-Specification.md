@@ -75,7 +75,8 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Log in with email - Sprint 2**
     
-    Given user has an account 
+    Given user has an account
+
     And user is not logged in
     Given user is on the Log in page
     When user fills email and password fields
