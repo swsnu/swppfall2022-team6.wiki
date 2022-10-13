@@ -63,11 +63,11 @@ Students who are heading to school, families who are going on vacation, and empl
 
 - **Scenario : Sign up with email - Sprint 2**
     
-    Given user doesn’t have an account
-    Given user is on the Sign up page
-    When user fills email, username and password fields
-    And user clicks ‘Sign up’ button
-    Then user should be on Main page
+    Given user doesn’t have an account,
+    Given user is on the Sign up page,
+    When user fills email, username and password fields,
+    And user clicks ‘Sign up’ button,
+    Then user should be on Main page,
     And user should be logged in with the created account
     
     Exceptions : Email or username or password is not valid. Account with same email or username exists.
@@ -75,13 +75,12 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Log in with email - Sprint 2**
     
-    Given user has an account
-
-    And user is not logged in
-    Given user is on the Log in page
-    When user fills email and password fields
-    And user clicks ‘Log in’ button
-    Then user should be on Main page
+    Given user has an account,
+    And user is not logged in,
+    Given user is on the Log in page,
+    When user fills email and password fields,
+    And user clicks ‘Log in’ button,
+    Then user should be on Main page,
     And user should be logged in
     
     Exceptions : Email or password is not valid. Account with typed email and password doesn’t exist.
@@ -89,10 +88,10 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Log out - Sprint 2**
     
-    Given user is logged in
-    And user is on My page
-    When user clicks ‘Log out’ button
-    Then user should be on Log in page
+    Given user is logged in,
+    And user is on My page,
+    When user clicks ‘Log out’ button,
+    Then user should be on Log in page,
     And user should be logged out
     
 
@@ -100,23 +99,23 @@ Students who are heading to school, families who are going on vacation, and empl
 
 - **Scenario : Select area - Sprint 3**
     
-    Given user is on the Main page
-    When user clicks a specific location on the map
-    Then a marker will appear on the map 
-    And user should see a circle of set radius around the marker
-    When user clicks ‘Find out’
+    Given user is on the Main page,
+    When user clicks a specific location on the map,
+    Then a marker will appear on the map,
+    And user should see a circle of set radius around the marker,
+    When user clicks ‘Find out’,
     Then user moves to Detail page of the clicked area
     
 - **Scenario : Search area - Sprint 3**
     
-    Given user is on the Main page
-    And user can find a search box above the map
-    When user fills a query
-    And user types enter to search
-    Then user can see full list of query results(locations) 
-    When user clicks one of the query results
-    Then user should see a marker on the map
-    When user clicks ‘Find out’
+    Given user is on the Main page,
+    And user can find a search box above the map,
+    When user fills a query,
+    And user types enter to search,
+    Then user can see full list of query results(locations),
+    When user clicks one of the query results,
+    Then user should see a marker on the map,
+    When user clicks ‘Find out’,
     Then user moves to Detail page of the clicked area
     
     Exceptions : Query is empty. No matching results were found.
@@ -124,16 +123,16 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Set radius - Sprint 3**
     
-    Given user is on the Main Page
-    When user moves ‘Change Radius’
+    Given user is on the Main Page,
+    When user moves ‘Change Radius’,
     Then the radius should be changed to cover a different scale
     
 - **Scenario : Skim statistics - Sprint 4**
     
-    Given user is on the Main Page
-    Given user sees a marker on the map
-    When user clicks on the marker
-    Then user should see the area within current radius as a colored circle 
+    Given user is on the Main Page,
+    Given user sees a marker on the map,
+    When user clicks on the marker,
+    Then user should see the area within current radius as a colored circle,
     And user should see the voted degree of each weather status of that area
     
 
@@ -141,17 +140,17 @@ Students who are heading to school, families who are going on vacation, and empl
 
 - **Scenario : Report area - Sprint 3**
     
-    Given user is on the Main page
-    When user clicks ‘Report’ button
-    Then user should see Report modal
-    And user can rate the degree of each weather status like sunny, wind, happy and humidity
-    And user can add photo or texts as an additional data
-    When user uploads photo
-    Then Vision model classifies the weather into sunny, rainy, snowy, cloudy, etc.
-    And automatically recommends the rating and hashtags
-    When user clicks ‘Submit’ button
-    Then user can see ‘Report created!’
-    And the location of user(or device) is automatically detected 
+    Given user is on the Main page,
+    When user clicks ‘Report’ button,
+    Then user should see Report modal,
+    And user can rate the degree of each weather status like sunny, wind, happy and humidity,
+    And user can add photo or texts as an additional data,
+    When user uploads photo,
+    Then Vision model classifies the weather into sunny, rainy, snowy, cloudy, etc.,
+    And automatically recommends the rating and hashtags,
+    When user clicks ‘Submit’ button,
+    Then user can see ‘Report created!’,
+    And the location of user(or device) is automatically detected,
     And user is at Detail page of the location of the user.
     
     Exceptions : User didn’t fill out the rating of weather.
@@ -159,13 +158,13 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Add Post - Sprint 3**
     
-    Given user is on the Detail page of a specific area
-    When user clicks the ‘Add Post’ button
-    Then user should see Post modal
-    And user can upload photo or write text
-    And user can create hashtags
-    When user clicks ‘Submit’ button
-    Then user is on the Detail page of the specific area 
+    Given user is on the Detail page of a specific area,
+    When user clicks the ‘Add Post’ button,
+    Then user should see Post modal,
+    And user can upload photo or write text,
+    And user can create hashtags,
+    When user clicks ‘Submit’ button,
+    Then user is on the Detail page of the specific area,
     And related hashtag is also created by image or text processing
     
     Exceptions : Photo is not uploaded and text is empty.
@@ -173,14 +172,14 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Add Reply - Sprint 3**
     
-    Given user is on the Post Detail page of a specific post 
-    When user clicks the ‘Add Reply’ button
-    Then user should see Reply modal
-    And user can upload photo or write text
-    And user can create hashtags
-    When user clicks ‘Submit’ button
-    Then user is on the Post Detail page of the specific post
-    And related hashtag is also created by image or text processing
+    Given user is on the Post Detail page of a specific post,
+    When user clicks the ‘Add Reply’ button,
+    Then user should see Reply modal,
+    And user can upload photo or write text,
+    And user can create hashtags,
+    When user clicks ‘Submit’ button,
+    Then user is on the Post Detail page of the specific post,
+    And related hashtag is also created by image or text processing,
     And the original post is chained to the created post
     
     Exceptions : Photo is not uploaded and text is empty.
@@ -191,10 +190,10 @@ Students who are heading to school, families who are going on vacation, and empl
 
 - **Scenario : Observe statistics -  Sprint 3**
     
-    Given user is on the Detail page of a specific area
-    Then user can see the most voted weather with the percentage
-    And user can also find the degree of other survey choices such as wind, happy, and humidity
-    And statistics are calculated based on weather reports collected within 1 hour
+    Given user is on the Detail page of a specific area,
+    Then user can see the most voted weather with the percentage,
+    And user can also find the degree of other survey choices such as wind, happy, and humidity,
+    And statistics are calculated based on weather reports collected within 1 hour,
     And user can see the current weather forecast for comparison
     
     Exceptions : Statistics don’t exist
@@ -202,10 +201,10 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Observe feed - Sprint 3**
     
-    Given user is on the Detail page of a specific area
-    Then user can see a feed containing the posts of the area
-    And the posts are sorted by created time
-    When user clicks a specific post
+    Given user is on the Detail page of a specific area,
+    Then user can see a feed containing the posts of the area,
+    And the posts are sorted by created time,
+    When user clicks a specific post,
     Then user moves to the Post Detail page of the specific post
     
     Exceptions : Posts don’t exist
@@ -213,12 +212,12 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Observe post - Sprint 3**
     
-    Given user is on the Post Detail page of a specific post
-    Then user can see the text or photo of the post
-    And user can find relevant hashtags
-    And user can see reply posts to the specific post
-    And user can find ‘Add Reply’ button to create reply posts
-    When user clicks a specific hashtag
+    Given user is on the Post Detail page of a specific post,
+    Then user can see the text or photo of the post,
+    And user can find relevant hashtags,
+    And user can see reply posts to the specific post,
+    And user can find ‘Add Reply’ button to create reply posts,
+    When user clicks a specific hashtag,
     Then only reply posts related to hashtag are filtered
     
     Exceptions : Hashtags or posts that replied to the specific post don’t exist
@@ -226,26 +225,26 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Filter posts containing images - Sprint 4**
     
-    Given user is on the Detail page of a specific area
-    Then user can see the feed
-    When user clicks ‘Only Photos’ button
+    Given user is on the Detail page of a specific area,
+    Then user can see the feed,
+    When user clicks ‘Only Photos’ button,
     Then only posts containing images are shown on the feed
     
 - **Scenario : Filter posts via recommended hashtags - Sprint 4**
     
-    Given user is on the Detail page of a specific area
-    Then user can see the feed
-    And recommended hashtags are shown above the feed
-    When user clicks a specific hashtag
+    Given user is on the Detail page of a specific area,
+    Then user can see the feed,
+    And recommended hashtags are shown above the feed,
+    When user clicks a specific hashtag,
     Then only posts with the selected hashtag are shown on the feed
     
 - **Scenario : Filter posts via keyword - Sprint 4**
     
-    Given user is on the Detail page of a specific area
-    Then user can see the feed
-    And a search box exists above the feed
-    When user fills a query
-    And user types enter to search
+    Given user is on the Detail page of a specific area,
+    Then user can see the feed,
+    And a search box exists above the feed,
+    When user fills a query,
+    And user types enter to search,
     Then only posts containing the query are shown on the feed
     
     Exceptions : Query is empty or exceeds certain length
@@ -253,13 +252,13 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : Show chain - Sprint 4**
     
-    Given user is on the Detail page of a specific area
-    Then user can see the feed
-    When a post in the feed is a reply to another post; has an ancestor post
-    Then ‘Show All’ button is enabled for the post
-    When user clicks ‘Show All’ button of a specific post
-    Then user can see the reply history chain of the specific post
-    When user clicks ‘Close All’ button
+    Given user is on the Detail page of a specific area,
+    Then user can see the feed,
+    When a post in the feed is a reply to another post; has an ancestor post,
+    Then ‘Show All’ button is enabled for the post,
+    When user clicks ‘Show All’ button of a specific post,
+    Then user can see the reply history chain of the specific post,
+    When user clicks ‘Close All’ button,
     Then the chain will be invisible
     
 
@@ -267,38 +266,38 @@ Students who are heading to school, families who are going on vacation, and empl
 
 - **Scenario : My Posts - Sprint 4**
     
-    Given user is on My Page
-    Then user should see the posts he created in ‘My Posts’ 
-    When user clicks ‘Only Photos’
-    Then user should only see posts containing pictures in ‘My Posts’
-    Exceptions : User didn’t create any posts
+    Given user is on My Page,
+    Then user should see the posts he created in ‘My Posts’,
+    When user clicks ‘Only Photos’,
+    Then user should only see posts containing pictures in ‘My Posts’,
+    Exceptions : User didn’t create any posts,
     Required Behaviour : No posts will be shown
     
 - **Scenario : Earn badge - Sprint 5**
     
-    Given user has fulfilled a condition of a certain badge
-    Then the user can see an alert ‘<Badge Name> Achieved!’
-    When user moves to Badges page
+    Given user has fulfilled a condition of a certain badge,
+    Then the user can see an alert ‘<Badge Name> Achieved!’,
+    When user moves to Badges page,
     Then user can see the obtained badge image
     
 - **Scenario : View badges - Sprint 5**
     
-    Given user is on My Page
-    When user clicks ‘See Badges’ button
-    Then user should be on Badges page
-    And user should see ‘Badges Earned’ list
-    And in the list, earned badges icons should appear with the date earned
+    Given user is on My Page,
+    When user clicks ‘See Badges’ button,
+    Then user should be on Badges page,
+    And user should see ‘Badges Earned’ list,
+    And in the list, earned badges icons should appear with the date earned,
     And in the list, unearned badges icons should appear with each requirement
     
 - **Scenario : Set main badge - Sprint 5**
     
-    Given user is on My Page
-    When user clicks ‘See Badges’ button
-    Then user should be on Badges page
-    And user should see the current main badge
-    And user should see ‘Badges Earned’ list
-    When user clicks one of the earned badges
-    And user clicks ‘set as main badge’ button 
+    Given user is on My Page,
+    When user clicks ‘See Badges’ button,
+    Then user should be on Badges page,
+    And user should see the current main badge,
+    And user should see ‘Badges Earned’ list,
+    When user clicks one of the earned badges,
+    And user clicks ‘set as main badge’ button,
     Then the badge should be set as user’s main badge
     
 
