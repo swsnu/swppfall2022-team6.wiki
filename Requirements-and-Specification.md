@@ -1,7 +1,8 @@
 # Requirements and Specification Document
 
 ## Document Revision History
-Rev. 1.0 2022-10-13 - Initial version
+Rev. 1.0 2022-10-13 - Initial version   
+Rev. 1.1 2022-10-28 - Sprint 2 version
 
 ## Description
 
@@ -61,7 +62,7 @@ Students who are heading to school, families who are going on vacation, and empl
 
 ### Feature : Authentication
 
-- **Scenario : Sign up with email - Sprint 2**
+- **Scenario : Sign up with email - Sprint 4**
     
     Given user doesn’t have an account,
     Given user is on the Sign up page,
@@ -73,7 +74,7 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : Email or username or password is not valid. Account with same email or username exists.
     Required Behaviour : User should remain in Sign up page and error will be shown
     
-- **Scenario : Log in with email - Sprint 2**
+- **Scenario : Log in with email - Sprint 4**
     
     Given user has an account,
     And user is not logged in,
@@ -86,7 +87,7 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : Email or password is not valid. Account with typed email and password doesn’t exist.
     Required Behaviour : User should remain in Log in page and error will be shown
     
-- **Scenario : Log out - Sprint 2**
+- **Scenario : Log out - Sprint 5**
     
     Given user is logged in,
     And user is on My page,
@@ -97,16 +98,16 @@ Students who are heading to school, families who are going on vacation, and empl
 
 ### **Feature : User can look at the map**
 
-- **Scenario : Select area - Sprint 3**
+- **Scenario : Select area - Sprint 2**
     
     Given user is on the Main page,
     When user clicks a specific location on the map,
     Then a marker will appear on the map,
     And user should see a circle of set radius around the marker,
     When user clicks ‘Find out’,
-    Then user moves to Detail page of the clicked area
+    Then user moves to Area Feed page of the clicked area
     
-- **Scenario : Search area - Sprint 3**
+- **Scenario : Search area - Sprint 2**
     
     Given user is on the Main page,
     And user can find a search box above the map,
@@ -116,18 +117,18 @@ Students who are heading to school, families who are going on vacation, and empl
     When user clicks one of the query results,
     Then user should see a marker on the map,
     When user clicks ‘Find out’,
-    Then user moves to Detail page of the clicked area
+    Then user moves to Area Feed page of the clicked area
     
     Exceptions : Query is empty. No matching results were found.
     Required Behaviour : Search should not be conducted and ‘Enter at least one word’ will be shown
     
-- **Scenario : Set radius - Sprint 3**
+- **Scenario : Set radius - Sprint 2**
     
     Given user is on the Main Page,
     When user moves ‘Change Radius’,
     Then the radius should be changed to cover a different scale
     
-- **Scenario : Skim statistics - Sprint 4**
+- **Scenario : Skim statistics - Sprint 3**
     
     Given user is on the Main Page,
     Given user sees a marker on the map,
@@ -151,20 +152,20 @@ Students who are heading to school, families who are going on vacation, and empl
     When user clicks ‘Submit’ button,
     Then user can see ‘Report created!’,
     And the location of user(or device) is automatically detected,
-    And user is at Detail page of the location of the user.
+    And user is at Area Feed page of the location of the user.
     
     Exceptions : User didn’t fill out the rating of weather.
     Required Behaviour : User should remain at Report modal and ‘Fill out rating’ will be shown
     
 - **Scenario : Add Post - Sprint 3**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     When user clicks the ‘Add Post’ button,
     Then user should see Post modal,
     And user can upload photo or write text,
     And user can create hashtags,
     When user clicks ‘Submit’ button,
-    Then user is on the Detail page of the specific area,
+    Then user is on the Area Feed page of the specific area,
     And related hashtag is also created by image or text processing
     
     Exceptions : Photo is not uploaded and text is empty.
@@ -188,9 +189,9 @@ Students who are heading to school, families who are going on vacation, and empl
 
 ### ****Feature : User can observe a specific area****
 
-- **Scenario : Observe statistics -  Sprint 3**
+- **Scenario : Observe statistics -  Sprint 2**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     Then user can see the most voted weather with the percentage,
     And user can also find the degree of other survey choices such as wind, happy, and humidity,
     And statistics are calculated based on weather reports collected within 1 hour,
@@ -199,9 +200,9 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : Statistics don’t exist
     Required Behaviour : ‘No statistics’ will be shown
     
-- **Scenario : Observe feed - Sprint 3**
+- **Scenario : Observe feed - Sprint 2**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     Then user can see a feed containing the posts of the area,
     And the posts are sorted by created time,
     When user clicks a specific post,
@@ -223,24 +224,24 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : Hashtags or posts that replied to the specific post don’t exist
     Required Behaviour : They will not be shown
     
-- **Scenario : Filter posts containing images - Sprint 4**
+- **Scenario : Filter posts containing images - Sprint 3**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     Then user can see the feed,
     When user clicks ‘Only Photos’ button,
     Then only posts containing images are shown on the feed
     
-- **Scenario : Filter posts via recommended hashtags - Sprint 4**
+- **Scenario : Filter posts via recommended hashtags - Sprint 3**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     Then user can see the feed,
     And recommended hashtags are shown above the feed,
     When user clicks a specific hashtag,
     Then only posts with the selected hashtag are shown on the feed
     
-- **Scenario : Filter posts via keyword - Sprint 4**
+- **Scenario : Filter posts via keyword - Sprint 3**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     Then user can see the feed,
     And a search box exists above the feed,
     When user fills a query,
@@ -250,9 +251,9 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : Query is empty or exceeds certain length
     Required Behaviour : Either ‘Enter at least one word’ or ‘Query should be less than ~ words’ will be shown
     
-- **Scenario : Show chain - Sprint 4**
+- **Scenario : Show chain - Sprint 3**
     
-    Given user is on the Detail page of a specific area,
+    Given user is on the Area Feed page of a specific area,
     Then user can see the feed,
     When a post in the feed is a reply to another post; has an ancestor post,
     Then ‘Show All’ button is enabled for the post,
@@ -303,13 +304,13 @@ Students who are heading to school, families who are going on vacation, and empl
 
 For the service to function consistently after each sprint, we divide the main features for each sprint. During each period, individuals will implement frontend and backend, then tests for responsible scenario(s).
 
-Sprint 2 : Authentication + React Design + Django API
+Sprint 2 : React Design + Django Model Design + Main page + Area Feed page
 
-Sprint 3 : Main page + Report + Detail page
+Sprint 3 : Report + Area Feed page + Post Detail page + CSS
 
-Sprint 4: Actions on feed + ML
+Sprint 4: Authenticate + Navigation Bar + My page + ML
 
-Sprint 5 : Badges + CSS
+Sprint 5 : My Badges + CSS
 
 ## User Interface Requirements
 
