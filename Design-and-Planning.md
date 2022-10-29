@@ -1,0 +1,295 @@
+# Design and Planning Document
+
+Rev. 1.0 2022-10-28 - Initial version
+
+### SWPP2022 Team 6
+
+Scrum Master : Yoonsang Lee
+
+Minyeong Kim <kmy17518@snu.ac.kr>       Cheeun Lim <ice6880@snu.ac.kr>
+
+Yoonsang Lee <lysianthus@snu.ac.kr>       Seoyoon Moon <mrn538@snu.ac.kr>
+
+## System Architecture
+
+Fig 1. represents the overall model-view-controller architecture of NowSee. There are 6 models and 7 views. Views are composed of several subcomponents.
+
+![MVC](https://user-images.githubusercontent.com/68627571/198752504-4ec5b007-aca9-4e9a-8b55-20602704de9a.png)
+Fig 1. NowSee MVT architecture
+
+### Model
+![Untitled](https://user-images.githubusercontent.com/68627571/198752539-3c38692f-9f21-446f-9642-6ed6c00da620.png)
+Fig 2. ER Diagram
+
+Fig 2 describes ER diagram of our model. Rectangles represent entities, diamond shape represent relationship set, and the number next to the line represent mapping cardinality constraints (min..max). Attributes are listed in each entity, and attribute types are specified next to the name. Underlined attributes are primary keys.
+
+![NowSee_DB_diagram](https://user-images.githubusercontent.com/68627571/198752554-07cf6595-b861-4cb9-bdc7-4a1e768e3fbb.png)
+Fig 3. DB Diagram
+
+![Untitled 1](https://user-images.githubusercontent.com/68627571/198752575-bd4d4d34-7516-45d2-be84-d996ebb1a8f1.png)
+Fig 4. Relation schema diagram
+
+Fig 3, 4 are the schema of our DB. Each rectangle represents an entity, and the following names stand for fields. The field type is specified next to the field name, and the underlined fields are primary keys, which should be unique. Lines between entities are relations, indicating the relationship is rather 1:1 or N:1. We created an additional entity for N:M relation (e.g. user_badge for N:M relation of user:badge).
+
+### View
+
+![View-flow](https://user-images.githubusercontent.com/68627571/198752601-6f318d61-49bd-4bc6-944b-804d7082520d.jpg)
+Fig 5. View flow
+
+1. Sign up page(`/signup`)
+    - Sign up a new user
+    - Get `email`, `userName`, `password` as user inputs
+2. Login page(`/signin`)
+    - Sign in a user
+    - Get `email`, `password` as user inputs
+3. Main page(`/`)
+    - Show a map and make the user select a location and radius.
+    - Get `searchBox`, `changeRadius` as user inputs
+    - if user clicks `findOut` button, navigate to the AreaFeed page
+    - if user clicks `myPage` button, navigate to MyPage
+    - if user clicks `report` button, show ReportModal
+    - ReportModal: Select degree of weather statuses and add text or photos
+    - By clicking `submitButton` in ReportModal, create a report
+4. Area Feed page(`/areafeed`)
+    - Show weather forecast, weather statistics, and posts of the location&radius selected
+    - Get `searchBox` as user input
+    - if user clicks `back` button, navigate to the Main page
+    - if user clicks `refresh` button, refresh currentWeather, statistics and postList
+    - if user clicks a post, navigate to the PostDetail page
+    - if user clicks `addPost` button, show PostModal
+    - PostModal: Add text or photos and hashtags
+    - By clicking `submitButton` in PostModal, create a post
+5. Post Detail page (`/areafeed/:id`)
+    - Show the selected post and its replies
+    - if user clicks `back` button, navigate to the AreaFeed page
+    - if user clicks `addReply` button, show ReplyModal
+    - ReplyModal: Add text or photos and hashtags
+    - By clicking `submitButton` in ReplyModal, create a reply
+6. My Page(`/mypage`)
+    - Show posts created by the user
+    - if user clicks `seeBadges` button, navigate to MyBadges page
+7. Badges Page(`/mypage/badges`)
+    - Show badges acquired by the user
+    - if user clicks `back` button, navigate to MyPage
+
+### Controller
+<img width="400" alt="Untitled 2" src="https://user-images.githubusercontent.com/68627571/198752612-3d80d794-0fc3-40d3-9c99-7a94f8564f49.png">      
+    
+Fig 6. Controller Architecture
+
+The controller design is shown at Fig 6. Each row represents an API call, with view at left and model at right. Arrow heading model represents http request and user inputs from view. Arrow heading view represents http response from model. API call will be described at design details in specific.
+
+## Design Details
+
+### Backend Design
+
+| Model | API | GET | POST | PUT | DELETE |
+| --- | --- | --- | --- | --- | --- |
+| User | /user/signup | X | Create new user | X | X |
+|  | /user/signin | X | Sign in | X | X |
+|  | /user/signout | X | Sign out | X | X |
+|  | /user/:id | Get username and main badge | X | Put main badge | X |
+|  | /user/:id/loginstatus | Get login status of user | X | X | X |
+|  | /user/:id/badges | Get badge status of user | Post achieved badge | X | X |
+|  | /user/:id/radius | Get set user radius | X | Put user radius | X |
+|  | /user/:id/achievement | Get achievements of user | X | Put user achievement | X |
+|  | /user/:id/post | Get post list of specific user | X | X | X |
+|  | /user/:id/report (on discuss) | Get reports created by user | X | X | X |
+| Report | /report | Get statistics of specific area | Create new report | X | X |
+| Post | /post | Get post list of specific area | Create new post | X | X |
+|  | /post/:id | Get context, reply list, hashtag of post | X | X | X |
+|  | /post/:id/chain | Get chain of post | X | X | X |
+| Hashtag | /hashtag | X | Create new hashtag of specific post | X | X |
+
+Table above describes RESTful API design of our service. Besides our API implemented by Django, we plan to use Kakao map API, Weather API, Photo Upload API and Vision ML API. Note that getting reports created by user is still on discussion to implement or not. Also tracking achievement of user will be conducted over every pages, so it will be called either in App or subcomponent. GET of /report and /post will be augmented with query parameters.
+
+### Frontend Design
+
+**Frontend Components**
+
+<img width="768" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2022-10-28_11 16 36" src="https://user-images.githubusercontent.com/68627571/198752660-0aa58aa2-361d-40f1-8c14-d724dbfc308f.png">       
+
+Fig 7. Frontend Components
+
+Fig 7. describes the frontend components, subcomponents, and services. The attributes and operations of each are listed in the fields. 
+
+
+**Frontend Algorithms**
+
+**Components**
+
+1. SignIn
+    - onClickSignInButton: If signin is accepted, redirect to the Main page. If not, show details for wrong email/wrong password
+    - onClickSignUpButton: Redirect to the SignUp page
+2. SignUp
+    - onClickSignInButton: Redirect to the SignIn page
+    - onClickSignUpButton: If signup is accepted, redirect to the Main page. If not, show details for wrong email/wrong password
+3. Main
+    - onClickMyPageIcon: Redirect to MyPage
+    - onChangeMapRadius: Change the map radius, if closer to left side, minimize, and if closer to right side, maximize from the selected location
+    - onSubmitSearchBox(keyword: string): Fetch a location related to the keyword and show it on the map API
+    - onClickFindOutButton: Redirect to AreaFeed page
+    - onClickReportButton: Show the ReportModal
+4. AreaFeed
+    - onClickBackButton: Redirect to Main page
+    - onClickRefreshButton: Refresh statistics, weather API, and postList with data of the current time
+    - onSubmitSearchBox(keyword: string): Send the keyword to the PostList component to filter posts related to the given keyword. If there are 0 posts related, show a blank white list
+    - onClickHashtagButton: Send the hashtag to the PostList component to filter posts that have the given hashtag
+    - onSelectOnlyPhotos: Send the option to the PostList component to filter posts that contain photos
+    - onClickAddPostButton: Show the PostModal
+5. PostDetail
+    - onClickBackButton: Redirect to the AreaFeed page
+    - onClickAddReplyButton: Show the ReplyModal
+6. MyPage
+    - onClickSeeBadgesButton: Redirect to MyBadges page.
+    - onClickLogOutButton: Call signOut() function and redirect to SignIn page
+    - onSelectOnlyPhotos: Send the option to the PostList component to filter posts of the selected user that contain photos
+7. MyBadges
+    - onClickBackButton: Redirect to MyPage page
+    - onClickBadge: Show the setAsMainBadge button, and set the clicked badge as selected_badge
+    - onClickSetAsMainBadgeButton: set the selected_badge as user’s main badge
+
+**Subcomponents**
+
+1. Post
+    - onToggleChainButton: When the chain is closed(button text: Show All), on click the chain of the post is shown, and when the chain is open(button text: Close All), on click the chain of the post is hidden
+2. ReportModal
+    - onSelectWeatherType: When the user clicks a weather type, set the main weather of the form to the selected weather type.
+    - onSelectSunnyDegree: When the user selects a degree, set the degree of sunny of the form to the selected degree
+    - onSelectWindDegree: When the user selects a degree, set the degree of wind of the form to the selected degree
+    - SelectHappyDegree: When the user selects a degree, set the degree of happy of the form to the selected degree
+    - onSelectHumidityDegree: When the user selects a degree, set the degree of humidity of the form to the selected degree
+    - onClickAddTextButton: Show the TextboxModal
+    - onClickSubmitButton: Submit the form with set attributes and generate a new report by calling the createReport function
+3. PostModal / ReplyModal
+    - onClickAddPhotoButton: Open and search the user’s local storage for image files
+    - onClickSubmitButton: Submit the form with set attributes and generate a new post / reply by calling createPost/createReply functions.
+4. NavigationBar
+    - onClickHomeButton: Redirect to Main page
+    - onClickReportButton: Show the ReportModal
+    - onClickMyPageButton: Redirect to the MyPage page
+5. TextboxModal
+    - onClickCancelButton: Close the TextboxModal without saving the input text
+    - onClickOkButton: Close the TextboxModal and send the input text to the original form
+6. Map
+    - onMoveMarker: Set the selected location to the moved marker’s location
+    - onClickMarker: Show custom overlay
+
+**Services**
+
+1. UserService
+    - signUp(userName:string, email:string, password:string) → Promise<{status:number, reason:string}> : Call signup POST and return result
+    - signIn(email:string, password:string) ⇒ Promise<{status:number, reason:string}> : Call signin POST and return result
+    - signOut() : Call signout POST
+    - getUserById(id:number) ⇒ Promise<{userName:string, mainBadge:number}> : Call user/:id GET to get information of user
+    - setUserBadge(id:number) : Call user/:id PUT to change main badge
+    - getUserLoginStatus(id:number) : Call user/:id/GET to get login status of user
+    - getUserBadges() ⇒ Promise<{badges:Badge[]}>: Call user/:id/badges GET to get full badges list of user
+    - createUserBadge(id:number) : Call user/:id/badges POST to update achieved badge
+    - getUserRadius() ⇒ Promise<{radius:number}> : Call user/:id/radius GET to get user’s radius
+    - setUserRadius(radius:number) : Call user/:id/radius PUT to change user’s radius
+    - getUserAchievement() ⇒ Promise<{achievement:Achievement}> : Call user/:id/achievement GET to get user’s achievement
+    - setUserAchievement(achievement:Achievement) : Call user/:id/achievement PUT to set user’s achievement
+    - getUserPosts() ⇒ Promise<{posts:Post[]}> : Call user/:id/post GET to get posts user created
+2. ReportService
+    - getReport() ⇒ Promise<{report:Report}> : Call report GET to get statistics of the area
+    - createReport(report:Report) : Call report POST to create new report
+3. PostService
+    - getPosts() ⇒ Promise<{post:Post[]}> : Call post GET to get posts of the area
+    - createPost(post:Post) : Call post POST to create new post
+    - getPostDetail() ⇒ Promise<{post:Post, replies:Post[], hashtags:Hashtag[]}> : Call post/:id GET to get post of the area
+    - getPostChain() ⇒ Promise<chain: Post[]}: Call to get the chain of posts
+4. HashtagService
+    - createHashtag(hashtag:Hashtag) : Call hashtag POST to create new hashtag
+
+**Frontend Relations**
+
+<img width="964" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2022-10-27_11 27 46" src="https://user-images.githubusercontent.com/68627571/198752730-1f071714-d4fb-4f75-a1c4-6628a12cd91e.png">     
+
+Fig 8. Frontend Component Relationships
+
+Fig 8. describes the relationships of frontend components.
+
+<img width="1117" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2022-10-28_11 19 11" src="https://user-images.githubusercontent.com/68627571/198752749-0c5822e8-e276-453f-964d-81788170fc06.png">    
+
+Fig 9. Frontend - Service Relationships
+
+Fig 9. describes the relationships of frontend components and services.
+
+## Implementation Plan
+
+Fig 10. Implementation Plan
+<img width="672" alt="Untitled 3" src="https://user-images.githubusercontent.com/68627571/198752859-b1575bb3-0c8d-4cd0-b1fb-9e17cc43d1d2.png">
+    
+
+Implementation plan is divided in more specific at table below. We classified difficulty, estimated time for each feature and designated sprint and individual(s). To avoid unexpected situations, we assigned two individuals per feature and main person in charge. When development of each component is completed, responsible navigations will also be implemented.
+
+| Components | Feature | Difficulties (1-5) | Time (min) | Sprint | Individual(s) | Challenge |
+| --- | --- | --- | --- | --- | --- | --- |
+| Main | Change Radius | 2 | 30 | 2 | 문서윤, 이윤상 | Usage of MUI Slider |
+| Map | Render Kakao map API and show clicked area | 3 | 90 | 2 | 문서윤, 이윤상 |  |
+| Statistics | Show graphs of reports | 3 | 180 | 2 | 이윤상, 문서윤 | Usage of PieChart and BarChart |
+| Main | SearchBox | 5 | 120 | 3 | 문서윤, 이윤상 | Usage of Kakao Map Search API |
+| Post | Show context | 2 | 30 | 2 | 임채은, 김민영 |  |
+| PostList | Map all posts and show sorted by time | 1 | 60 | 2 | 임채은, 김민영 |  |
+| Post | Show chain of post | 3 | 60 | 3 | 임채은, 김민영 | Get entire chain and toggle |
+| Modals | Create report, post, reply | 3 | 120 | 3 | 이윤상, 문서윤 | Usage of Photo Upload API |
+| Map | Skim statistics when clicked area | 5 | 180 | 3 | 문서윤, 이윤상 | Usage of Kakao Overlay API |
+| PostDetail | Show user information and post contexts | 1 | 30 | 3 | 임채은, 김민영 |  |
+| PostDetail | Show all replied posts | 2 | 30 | 3 | 임채은, 김민영 |  |
+| AreaFeed | Show hashtags and SearchBox | 3 | 60 | 3 | 김민영, 임채은 | Posts should be filtered |
+| AreaFeed | Refresh | 1 | 20 | 3 | 김민영, 임채은 |  |
+| AreaFeed | Show current weather forecast | 3 | 30 | 3 | 김민영, 임채은 | Usage of Weather API |
+| SignIn | Sign In | 2 | 60 | 4 | 김민영, 임채은 |  |
+| SignUp | Sign Up | 2 | 60 | 4 | 김민영, 임채은 |  |
+| NavigationBar | Implement Navigation Bar | 3 | 60 | 4 | 임채은, 김민영 |  |
+| Modals | Automatically attach hashtag via ML Vision Model | 5 | 180 | 4 | 이윤상, 문서윤 | Integrate ML model |
+| MyPage | Log Out | 1 | 30 | 4 | 문서윤, 이윤상 |  |
+| MyPage | Show user information and created posts | 2 | 60 | 4 | 문서윤, 이윤상 |  |
+| MyBadges | Show all badges status list | 2 | 60 | 5 | 김민영, 임채은 |  |
+| MyBadges | Change Main badge | 1 | 30 | 5 | 임채은, 김민영 |  |
+| - | Keep track of achievements | 4 | 180 | 5 | 문서윤, 이윤상 |  |
+
+**Possible Risks Associated with this Plan**
+
+Although we have already assigned two people to each feature as a safety measure , we have further thought about possible risks. 
+
+The most threatening risk is our plan to use ML Vision Model for authomatic hashtags. More specifically: 
+
+- Training the model
+    - We may fail to train the model to meet the performance level we expected in time. In this case, we will use other pre-trained models as a plan B.
+- Integrating the model to our service
+    - We may fail to integrate the model to our service. If all our efforts fail, we will implement other features as challenging as generating automatic hashtags instead, such as making a MyPage gallery feed with a calendar to record daily weather reports.
+
+## Testing Plan
+
+### Unit Testing
+
+Every components and modules should be tested. In each sprint, we will test implemented modules by:
+
+- React : React-testing-library, Jest, Enzyme
+- Django: Python unit test
+
+We expect the code coverage to be at least 90%.
+
+### Functional Testing
+
+Every API should be tested.
+
+We will use:
+
+- React: React-testing-library, Jest, Enzyme
+- Django: Python unit test
+
+We will write mocks. 
+
+In sprint 3, we will cover test RESTful API about Report, Post and Hashtag models. In sprint 4, we will test API about User model.
+
+### Acceptance & Integration Testing
+
+Since Cucumber automatically maps user stories into tests and provides testing without much human effort, we will use Cucumber for acceptance testing. We already wrote user stories by Gherkin in Sprint 1. We will test them in sprint 5.
+
+For integration testing, we will user Travis CI
+
+- Acceptance testing: Cucumber
+- Integration testing: Travis CI
