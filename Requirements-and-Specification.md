@@ -107,7 +107,7 @@ Students who are heading to school, families who are going on vacation, and empl
     When user clicks ‘Find out’,
     Then user moves to Area Feed page of the clicked area
     
-- **Scenario : Search area - Sprint 2**
+- **Scenario : Search area - Sprint 3**
     
     Given user is on the Main page,
     And user can find a search box above the map,
