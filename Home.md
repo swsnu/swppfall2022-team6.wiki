@@ -1,4 +1,4 @@
 Welcome to the swppfall2022-team6 wiki!
 
-[Requirements and Specification Document](https://github.com/swsnu/swppfall2022-team6/wiki/Requirements-and-Specification#requirements-and-specification-document)
+[Requirements and Specification Document](https://github.com/swsnu/swppfall2022-team6/wiki/Requirements-and-Specification#requirements-and-specification-document)     
 [Design and Planning](https://github.com/swsnu/swppfall2022-team6/wiki/Design-and-Planning)
