@@ -135,10 +135,8 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
     - onSubmitSearchBox(keyword: string): Send the keyword to the PostList component to filter posts related to the given keyword. If there are 0 posts related, show a blank white list
     - onClickHashtagButton: Send the hashtag to the PostList component to filter posts that have the given hashtag
     - onSelectOnlyPhotos: Send the option to the PostList component to filter posts that contain photos
-    - onClickAddPostButton: Show the PostModal
 5. PostDetail
     - onClickBackButton: Redirect to the AreaFeed page
-    - onClickAddReplyButton: Show the ReplyModal
 6. MyPage
     - onClickSeeBadgesButton: Redirect to MyBadges page.
     - onClickLogOutButton: Call signOut() function and redirect to SignIn page
@@ -167,9 +165,8 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
     - onClickHomeButton: Redirect to Main page
     - onClickReportButton: Show the ReportModal
     - onClickMyPageButton: Redirect to the MyPage page
-5. TextboxModal
-    - onClickCancelButton: Close the TextboxModal without saving the input text
-    - onClickOkButton: Close the TextboxModal and send the input text to the original form
+5. PostList
+    - onClickAddPostButton/onClickAddReplyButton: Show the Post(Reply)Modal 
 6. Map
     - onMoveMarker: Set the selected location to the moved marker’s location
     - onClickMarker: Show custom overlay
@@ -203,7 +200,7 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
 
 **Frontend Relations**
 
-<img width="818" alt="스크린샷 2022-11-11 17 40 10" src="https://user-images.githubusercontent.com/86710785/201301637-9e4fe857-b8ed-4bae-bc66-ec6000b08c74.png">
+<img width="964" alt="스크린샷 2022-11-11 17 52 31" src="https://user-images.githubusercontent.com/86710785/201302950-175db979-35d7-40c1-bb9e-9b3682feba80.png">
 
 Fig 8. Frontend Component Relationships
 
