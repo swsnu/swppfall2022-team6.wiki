@@ -106,7 +106,7 @@ Table above describes RESTful API design of our service. Besides our API impleme
 
 **Frontend Components**
 
-<img width="768" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2022-10-28_11 16 36" src="https://user-images.githubusercontent.com/68627571/198752660-0aa58aa2-361d-40f1-8c14-d724dbfc308f.png">       
+<img width="651" alt="스크린샷 2022-11-11 17 30 22" src="https://user-images.githubusercontent.com/86710785/201300912-a0338a43-f643-47ae-8d0c-2b04285ae868.png">
 
 Fig 7. Frontend Components
 
@@ -203,13 +203,13 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
 
 **Frontend Relations**
 
-<img width="964" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2022-10-27_11 27 46" src="https://user-images.githubusercontent.com/68627571/198752730-1f071714-d4fb-4f75-a1c4-6628a12cd91e.png">     
+<img width="818" alt="스크린샷 2022-11-11 17 40 10" src="https://user-images.githubusercontent.com/86710785/201301637-9e4fe857-b8ed-4bae-bc66-ec6000b08c74.png">
 
 Fig 8. Frontend Component Relationships
 
 Fig 8. describes the relationships of frontend components.
 
-<img width="1117" alt="%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2022-10-28_11 19 11" src="https://user-images.githubusercontent.com/68627571/198752749-0c5822e8-e276-453f-964d-81788170fc06.png">    
+<img width="963" alt="스크린샷 2022-11-11 17 49 37" src="https://user-images.githubusercontent.com/86710785/201302425-8f6919df-6a6b-459f-8176-6cee4fc63698.png">
 
 Fig 9. Frontend - Service Relationships
 
