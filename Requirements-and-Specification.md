@@ -2,7 +2,7 @@
 
 ## Document Revision History
 Rev. 1.0 2022-10-13 - Initial version   
-Rev. 1.1 2022-10-28 - Sprint 2 version 
+Rev. 1.1 2022-10-28 - Sprint 2 version   
 Rev. 1.2 2022-11-12 - Sprint 3 version
 
 ## Description
