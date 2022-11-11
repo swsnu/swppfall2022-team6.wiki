@@ -3,6 +3,7 @@
 ## Document Revision History
 Rev. 1.0 2022-10-13 - Initial version   
 Rev. 1.1 2022-10-28 - Sprint 2 version
+Rev. 1.2 2022-11-12 - Sprint 3 version
 
 ## Description
 
@@ -87,7 +88,7 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : Email or password is not valid. Account with typed email and password doesn’t exist.
     Required Behaviour : User should remain in Log in page and error will be shown
     
-- **Scenario : Log out - Sprint 5**
+- **Scenario : Log out - Sprint 4**
     
     Given user is logged in,
     And user is on My page,
