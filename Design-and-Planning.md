@@ -1,10 +1,9 @@
 # Design and Planning Document
 
-Rev. 1.0 2022-10-28 - Initial version
+Rev. 1.0 2022-10-28 - Initial version   
+Rev. 1.1 2022-11-12 - Sprint 3 version
 
 ### SWPP2022 Team 6
-
-Scrum Master : Yoonsang Lee
 
 Minyeong Kim <kmy17518@snu.ac.kr>       Cheeun Lim <ice6880@snu.ac.kr>
 
@@ -222,37 +221,37 @@ Fig 10. Implementation Plan
 <img width="672" alt="Untitled 3" src="https://user-images.githubusercontent.com/68627571/198752859-b1575bb3-0c8d-4cd0-b1fb-9e17cc43d1d2.png">
     
 
-Implementation plan is divided in more specific at table below. We classified difficulty, estimated time for each feature and designated sprint and individual(s). To avoid unexpected situations, we assigned two individuals per feature and main person in charge. When development of each component is completed, responsible navigations will also be implemented.
+Implementation plan is divided in more specific at table below. We classified difficulty, estimated time for each feature and designated sprint and individual(s). To avoid unexpected situations, we assigned two individuals per feature and main person in charge. (이윤상, 문서윤), (임채은, 김민영) will be the assignment. When development of each component is completed, responsible navigations will also be implemented.
 
-| Components | Feature | Difficulties (1-5) | Time (min) | Sprint | Individual(s) | Challenge |
+| Components | Feature | Difficulties (1-5) | Time (hour) | Sprint | Individual(s) | Challenge |
 | --- | --- | --- | --- | --- | --- | --- |
-| Main | Change Radius | 2 | 30 | 2 | 문서윤, 이윤상 | Usage of MUI Slider |
-| Map | Render Kakao map API and show clicked area | 3 | 90 | 2 | 문서윤, 이윤상 |  |
-| Statistics | Show graphs of reports | 3 | 180 | 2 | 이윤상, 문서윤 | Usage of PieChart and BarChart |
-| Main | SearchBox | 5 | 120 | 3 | 문서윤, 이윤상 | Usage of Kakao Map Search API |
-| Post | Show context | 2 | 30 | 2 | 임채은, 김민영 |  |
-| PostList | Map all posts and show sorted by time | 1 | 60 | 2 | 임채은, 김민영 |  |
-| Post | Show chain of post | 3 | 60 | 3 | 임채은, 김민영 | Get entire chain and toggle |
-| Modals | Create report, post, reply | 3 | 120 | 3 | 이윤상, 문서윤 | Usage of Photo Upload API |
-| Map | Skim statistics when clicked area | 5 | 180 | 3 | 문서윤, 이윤상 | Usage of Kakao Overlay API |
-| PostDetail | Show user information and post contexts | 1 | 30 | 3 | 임채은, 김민영 |  |
-| PostDetail | Show all replied posts | 2 | 30 | 3 | 임채은, 김민영 |  |
-| AreaFeed | Show hashtags and SearchBox | 3 | 60 | 3 | 김민영, 임채은 | Posts should be filtered |
-| AreaFeed | Refresh | 1 | 20 | 3 | 김민영, 임채은 |  |
-| AreaFeed | Show current weather forecast | 3 | 30 | 3 | 김민영, 임채은 | Usage of Weather API |
-| SignIn | Sign In | 2 | 60 | 4 | 김민영, 임채은 |  |
-| SignUp | Sign Up | 2 | 60 | 4 | 김민영, 임채은 |  |
-| NavigationBar | Implement Navigation Bar | 3 | 60 | 4 | 임채은, 김민영 |  |
-| Modals | Automatically attach hashtag via ML Vision Model | 5 | 180 | 4 | 이윤상, 문서윤 | Integrate ML model |
-| MyPage | Log Out | 1 | 30 | 4 | 문서윤, 이윤상 |  |
-| MyPage | Show user information and created posts | 2 | 60 | 4 | 문서윤, 이윤상 |  |
-| MyBadges | Show all badges status list | 2 | 60 | 5 | 김민영, 임채은 |  |
-| MyBadges | Change Main badge | 1 | 30 | 5 | 임채은, 김민영 |  |
-| - | Keep track of achievements | 4 | 180 | 5 | 문서윤, 이윤상 |  |
+| Main | Change Radius | 2 | 1 | 2 | 문서윤 | Usage of MUI Slider |
+| Map | Render Kakao map API and show clicked area | 3 | 4 | 2 | 문서윤 |  |
+| Statistics | Show graphs of reports | 3 | 5 | 2 | 이윤상 | Usage of PieChart and BarChart |
+| Main | SearchBox | 5 | 5 | 3 | 문서윤  | Usage of Kakao Map Search API |
+| Post | Show context | 2 | 2 | 2 | 임채은  |  |
+| PostList | Map all posts and show sorted by time | 1 | 1 | 2 | 임채은  |  |
+| Post | Show chain of post | 3 | 4 | 3 | 임채은 | Get entire chain and toggle |
+| Modals | Create report, post, reply | 3 | 6 | 3 | 이윤상 | Usage of Photo Upload API |
+| Map | Skim statistics when clicked area | 5 | 5 | 3 | 문서윤 | Usage of Kakao Overlay API |
+| PostDetail | Show user information and post contexts | 1 | 1 | 3 | 임채은 |  |
+| PostDetail | Show all replied posts | 2 | 2 | 3 | 임채은 |  |
+| AreaFeed | Show hashtags and SearchBox | 3 | 3 | 3 | 김민영 | Posts should be filtered |
+| AreaFeed | Refresh | 1 | 1 | 3 | 김민영 |  |
+| AreaFeed | Show current weather forecast | 3 | 2 | 3 | 김민영 | Usage of Weather API |
+| SignIn | Sign In | 2 | 1 | 4 | 김민영 |  |
+| SignUp | Sign Up | 2 | 2 | 4 | 김민영 |  |
+| NavigationBar | Implement Navigation Bar | 3 | 4 | 4 | 임채은 |  |
+| Modals | Automatically attach hashtag via ML Vision Model | 5 | 5 | 4 | 이윤상 | Integrate ML model |
+| MyPage | Log Out | 1 | 1 | 4 | 문서윤 |  |
+| MyPage | Show user information and created posts | 2 | 2 | 4 | 문서윤 |  |
+| MyBadges | Show all badges status list | 2 | 3 | 5 | 김민영 |  |
+| MyBadges | Change Main badge | 1 | 1 | 5 | 임채은 |  |
+| - | Keep track of achievements | 4 | 6 | 5 | 문서윤, 이윤상 |  |
 
 **Possible Risks Associated with this Plan**
 
-Although we have already assigned two people to each feature as a safety measure , we have further thought about possible risks. 
+Although we have already assigned two people to each feature as a safety measure, we have further thought about possible risks. 
 
 The most threatening risk is our plan to use ML Vision Model for authomatic hashtags. More specifically: 
 
