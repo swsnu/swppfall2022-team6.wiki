@@ -5,8 +5,8 @@ Rev. 1.1 2022-11-12 - Sprint 3 version
 
 ### SWPP2022 Team 6
 
-Minyeong Kim <kmy17518@snu.ac.kr>       Cheeun Lim <ice6880@snu.ac.kr>
-Yoonsang Lee <lysianthus@snu.ac.kr>       Seoyoon Moon <mrn538@snu.ac.kr>
+Minyeong Kim <[kmy17518@snu.ac.kr](mailto:kmy17518@snu.ac.kr)>       Cheeun Lim <[ice6880@snu.ac.kr](mailto:ice6880@snu.ac.kr)>    
+Yoonsang Lee <[lysianthus@snu.ac.kr](mailto:lysianthus@snu.ac.kr)>       Seoyoon Moon <[mrn538@snu.ac.kr](mailto:mrn538@snu.ac.kr)>
 
 ## System Architecture
 
