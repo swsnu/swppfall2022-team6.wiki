@@ -3,7 +3,8 @@
 ## Document Revision History
 Rev. 1.0 2022-10-13 - Initial version   
 Rev. 1.1 2022-10-28 - Sprint 2 version   
-Rev. 1.2 2022-11-12 - Sprint 3 version
+Rev. 1.2 2022-11-12 - Sprint 3 version.  
+Rev. 1.3 2022-11-26 - Sprint 4 version
 
 ## Description
 
@@ -147,9 +148,20 @@ Students who are heading to school, families who are going on vacation, and empl
     Then user should see Report modal,
     And user can rate the degree of each weather status like sunny, wind, happy and humidity,
     And user can add photo or texts as an additional data,
-    When user uploads photo,
-    Then Vision model classifies the weather into sunny, rainy, snowy, cloudy, etc.,
-    And automatically recommends the rating and hashtags,
+    When user clicks ‘Submit’ button,
+    Then user can see ‘Report created!’,
+    And the location of user(or device) is automatically detected,
+    And user is at Area Feed page of the location of the user.
+    
+    Exceptions : User didn’t fill out the rating of weather.
+    Required Behaviour : User should remain at Report modal and ‘Fill out rating’ will be shown
+
+- **Scenario : Report area from NavBar - Sprint 4**
+    
+    Given user is seeing Navigation Bar,
+    When user clicks ‘Report’ button,
+    Then user should see Report modal,
+    And user can rate the degree of each weather status like sunny, wind, happy and humidity,
     When user clicks ‘Submit’ button,
     Then user can see ‘Report created!’,
     And the location of user(or device) is automatically detected,
@@ -158,16 +170,17 @@ Students who are heading to school, families who are going on vacation, and empl
     Exceptions : User didn’t fill out the rating of weather.
     Required Behaviour : User should remain at Report modal and ‘Fill out rating’ will be shown
     
-- **Scenario : Add Post - Sprint 3**
+- **Scenario : Add Post - Sprint 3, 4**
     
-    Given user is on the Area Feed page of a specific area,
+    Given user is on the Area Feed page of a specific area or Hash Feed page,
     When user clicks the ‘Add Post’ button,
     Then user should see Post modal,
     And user can upload photo or write text,
     And user can create hashtags,
+    When user is on Hash Feed page,
+    Then hashtag is automatically tagged,
     When user clicks ‘Submit’ button,
-    Then user is on the Area Feed page of the specific area,
-    And related hashtag is also created by image or text processing
+    Then user is on the same page
     
     Exceptions : Photo is not uploaded and text is empty.
     Required Behaviour : User should remain in Post modal and ‘Post should not be empty’ will be shown
@@ -181,7 +194,6 @@ Students who are heading to school, families who are going on vacation, and empl
     And user can create hashtags,
     When user clicks ‘Submit’ button,
     Then user is on the Post Detail page of the specific post,
-    And related hashtag is also created by image or text processing,
     And the original post is chained to the created post
     
     Exceptions : Photo is not uploaded and text is empty.
@@ -195,7 +207,7 @@ Students who are heading to school, families who are going on vacation, and empl
     Given user is on the Area Feed page of a specific area,
     Then user can see the most voted weather with the percentage,
     And user can also find the degree of other survey choices such as wind, happy, and humidity,
-    And statistics are calculated based on weather reports collected within 1 hour,
+    And statistics are calculated based on weather reports collected within 2 hours,
     And user can see the current weather forecast for comparison
     
     Exceptions : Statistics don’t exist
@@ -232,9 +244,17 @@ Students who are heading to school, families who are going on vacation, and empl
     When user clicks ‘Only Photos’ button,
     Then only posts containing images are shown on the feed
     
-- **Scenario : Filter posts via recommended hashtags - Sprint 3**
+- **Scenario : View recommended hashtags - Sprint 4**
     
     Given user is on the Area Feed page of a specific area,
+    Then user can see the feed,
+    And recommended hashtags are shown above the feed,
+    When user clicks a specific hashtag,
+    Then user moves to Hash Feed page of specific hashtag
+
+- **Scenario : Filter posts via recommended hashtags - Sprint 4**
+    
+    Given user is on the Hash Feed page of a specific hashtag,
     Then user can see the feed,
     And recommended hashtags are shown above the feed,
     When user clicks a specific hashtag,
@@ -309,7 +329,7 @@ Sprint 2 : React Design + Django Model Design + Main page + Area Feed page
 
 Sprint 3 : Report + Area Feed page + Post Detail page + CSS
 
-Sprint 4: Authenticate + Navigation Bar + My page + ML
+Sprint 4: Authenticate + Navigation Bar + My page + Hash Feed page
 
 Sprint 5 : My Badges + CSS
 
