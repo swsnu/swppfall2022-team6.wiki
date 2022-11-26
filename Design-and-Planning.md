@@ -230,8 +230,8 @@ Fig 9. describes the relationships of frontend components and services.
 
 ## Implementation Plan
 
-Fig 10. Implementation Plan
-<img width="672" alt="Untitled 3" src="https://user-images.githubusercontent.com/68627571/198752859-b1575bb3-0c8d-4cd0-b1fb-9e17cc43d1d2.png">
+Fig 10. Implementation Plan   
+<img width="672" alt="스크린샷 2022-11-26 오후 12 39 33" src="https://user-images.githubusercontent.com/70987936/204071126-2307498e-6da1-4f44-b812-6e3a78e74077.png">
     
 
 Implementation plan is divided in more specific at table below. We classified difficulty, estimated time for each feature and designated sprint and individual(s). To avoid unexpected situations, we assigned two individuals per feature and main person in charge. (이윤상, 문서윤), (임채은, 김민영) will be the assignment. When development of each component is completed, responsible navigations will also be implemented.
@@ -255,23 +255,28 @@ Implementation plan is divided in more specific at table below. We classified di
 | SignIn | Sign In | 2 | 1 | 4 | 김민영 |  |
 | SignUp | Sign Up | 2 | 2 | 4 | 김민영 |  |
 | NavigationBar | Implement Navigation Bar | 3 | 4 | 4 | 임채은 |  |
-| Modals | Automatically attach hashtag via ML Vision Model | 5 | 5 | 4 | 이윤상 | Integrate ML model |
+| HashFeed | Show posts of specific hashtag | 2 | 3 | 4 | 이윤상 |  |
+| AreaFeed, HashFeed | Recommend hashtags | 4 | 3 | 4 | 이윤상 | Apply collaborative filtering |
 | MyPage | Log Out | 1 | 1 | 4 | 문서윤 |  |
 | MyPage | Show user information and created posts | 2 | 2 | 4 | 문서윤 |  |
 | MyBadges | Show all badges status list | 2 | 3 | 5 | 김민영 |  |
 | MyBadges | Change Main badge | 1 | 1 | 5 | 임채은 |  |
-| - | Keep track of achievements | 4 | 6 | 5 | 문서윤, 이윤상 |  |
+| AreaFeed | Search hashtag to go to HashFeed | 1 | 1 | 5 | 이윤상 |  |
+| HashFeed | Display insightful map of HashFeed | 3 | 3 | 5 | 이윤상 |  |
+| - | Keep track of achievements | 4 | 5 | 5 | 문서윤 |  |
 
 **Possible Risks Associated with this Plan**
 
 Although we have already assigned two people to each feature as a safety measure, we have further thought about possible risks. 
 
-The most threatening risk is our plan to use ML Vision Model for authomatic hashtags. More specifically: 
+The most threatening risks in our plan are to exploit external libraries and developing special algorithms. More specifically:
 
-- Training the model
-    - We may fail to train the model to meet the performance level we expected in time. In this case, we will use other pre-trained models as a plan B.
-- Integrating the model to our service
-    - We may fail to integrate the model to our service. If all our efforts fail, we will implement other features as challenging as generating automatic hashtags instead, such as making a MyPage gallery feed with a calendar to record daily weather reports.
+- Usage of kakao map and chart api
+    - We may fail to elaborate external apis to fit our plans. In this case, we will change our design or seek of another libraries.
+
+- Developing unbiasing and recommendation algorithm
+    - We may fail come up with an efficient algorithm. In this case, we will try to adopt existing algorithms.
+
 
 ## Testing Plan
 
