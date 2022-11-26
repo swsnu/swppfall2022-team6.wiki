@@ -64,7 +64,7 @@ Fig 5. View flow
     - if user clicks `back` button, navigate to the previous page
     - if user clicks `refresh` button, refresh map and postList
     - if user clicks a post, navigate to the PostDetail page
-    - if user clicks `addPost` button, show PostModal
+    - if user clicks `addPost` button, show PostModal with the current hashtag automatically filled in
     - PostModal: Add text or photos and hashtags
 6. Post Detail page (`/areafeed/:id`)
     - Show the selected post and its replies
@@ -114,7 +114,7 @@ Table above describes RESTful API design of our service. Besides our API impleme
 
 **Frontend Components**
 
-<img width="651" alt="스크린샷 2022-11-11 17 30 22" src="https://user-images.githubusercontent.com/86710785/201300912-a0338a43-f643-47ae-8d0c-2b04285ae868.png">
+<img width="675" alt="스크린샷 2022-11-26 11 15 54" src="https://user-images.githubusercontent.com/86710785/204069765-8efbc8cf-a786-4dbe-880f-d87cc9f153d8.png">
 
 Fig 7. Frontend Components
 
