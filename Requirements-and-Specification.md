@@ -6,7 +6,7 @@ Rev. 1.1 2022-10-28 - Sprint 2 version
 Rev. 1.2 2022-11-12 - Sprint 3 version  
 Rev. 1.3 2022-11-26 - Sprint 4 version
 * Changes  
-Edited System Architecture, View, Frontend Components by adding Hash Feed page
+Edited User Scenarios to add Hash Feed page
 
 ## Description
 
