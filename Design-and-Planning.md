@@ -259,8 +259,9 @@ Implementation plan is divided in more specific at table below. We classified di
 | NavigationBar | Implement Navigation Bar | 3 | 4 | 4 | 임채은 |  |
 | HashFeed | Show posts of specific hashtag | 2 | 3 | 4 | 이윤상 |  |
 | AreaFeed, HashFeed | Recommend hashtags | 4 | 3 | 4 | 이윤상 | Apply collaborative filtering |
-| MyPage | Log Out | 1 | 1 | 4 | 문서윤 |  |
-| MyPage | Show user information and created posts | 2 | 2 | 4 | 문서윤 |  |
+| MyPage | Log Out | 1 | 1 | 4 | 김민영 |  |
+| MyPage | Show user information and created posts | 3 | 4 | 4 | 문서윤 |  |
+| - | Redux | 5 | 6 | 4 | 문서윤 |  |
 | MyBadges | Show all badges status list | 2 | 3 | 5 | 김민영 |  |
 | MyBadges | Change Main badge | 1 | 1 | 5 | 임채은 |  |
 | AreaFeed | Search hashtag to go to HashFeed | 1 | 1 | 5 | 이윤상 |  |
