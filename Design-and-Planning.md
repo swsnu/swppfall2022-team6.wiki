@@ -2,6 +2,7 @@
 
 Rev. 1.0 2022-10-28 - Initial version   
 Rev. 1.1 2022-11-12 - Sprint 3 version
+Rev. 1.2 2022-11-26 - Sprint 4 version
 
 ### SWPP2022 Team 6
 
@@ -57,16 +58,24 @@ Fig 5. View flow
     - if user clicks `addPost` button, show PostModal
     - PostModal: Add text or photos and hashtags
     - By clicking `submitButton` in PostModal, create a post
-5. Post Detail page (`/areafeed/:id`)
+5. Hash Feed page(`/hashfeed/:id`)
+    - Show a cluster map with an approximate number of posts with the specific hashtag in each area and show a list of posts with the specific hashtag
+    - Get `searchBox` as user input
+    - if user clicks `back` button, navigate to the previous page
+    - if user clicks `refresh` button, refresh map and postList
+    - if user clicks a post, navigate to the PostDetail page
+    - if user clicks `addPost` button, show PostModal
+    - PostModal: Add text or photos and hashtags
+6. Post Detail page (`/areafeed/:id`)
     - Show the selected post and its replies
     - if user clicks `back` button, navigate to the AreaFeed page
     - if user clicks `addReply` button, show ReplyModal
     - ReplyModal: Add text or photos and hashtags
     - By clicking `submitButton` in ReplyModal, create a reply
-6. My Page(`/mypage`)
+7. My Page(`/mypage`)
     - Show posts created by the user
     - if user clicks `seeBadges` button, navigate to MyBadges page
-7. Badges Page(`/mypage/badges`)
+8. Badges Page(`/mypage/badges`)
     - Show badges acquired by the user
     - if user clicks `back` button, navigate to MyPage
 
@@ -132,15 +141,21 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
     - onClickBackButton: Redirect to Main page
     - onClickRefreshButton: Refresh statistics, weather API, and postList with data of the current time
     - onSubmitSearchBox(keyword: string): Send the keyword to the PostList component to filter posts related to the given keyword. If there are 0 posts related, show a blank white list
-    - onClickHashtagButton: Send the hashtag to the PostList component to filter posts that have the given hashtag
+    - onClickHashtagButton: Redirect to HashFeed Page
     - onSelectOnlyPhotos: Send the option to the PostList component to filter posts that contain photos
-5. PostDetail
+5. HashFeed
+    - onClickBackButton: Redirect to previous page
+    - onClickRefreshButton: Refresh Map and postList with data of the current time
+    - onSubmitSearchBox(keyword: string): Send the keyword to the PostList component to filter posts related to the given keyword. If there are 0 posts related, show a blank white list
+    - onClickHashtagButton: Load other HashFeed content on current page
+    - onSelectOnlyPhotos: Send the option to the PostList component to filter posts that contain photos
+6. PostDetail
     - onClickBackButton: Redirect to the AreaFeed page
-6. MyPage
+7. MyPage
     - onClickSeeBadgesButton: Redirect to MyBadges page.
     - onClickLogOutButton: Call signOut() function and redirect to SignIn page
     - onSelectOnlyPhotos: Send the option to the PostList component to filter posts of the selected user that contain photos
-7. MyBadges
+8. MyBadges
     - onClickBackButton: Redirect to MyPage page
     - onClickBadge: Show the setAsMainBadge button, and set the clicked badge as selected_badge
     - onClickSetAsMainBadgeButton: set the selected_badge as user’s main badge
@@ -199,13 +214,13 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
 
 **Frontend Relations**
 
-<img width="964" alt="스크린샷 2022-11-11 17 52 31" src="https://user-images.githubusercontent.com/86710785/201302950-175db979-35d7-40c1-bb9e-9b3682feba80.png">
+<img width="946" alt="스크린샷 2022-11-26 11 28 25" src="https://user-images.githubusercontent.com/86710785/204069242-54c7541b-1026-4401-8271-8dec115c1930.png">
 
 Fig 8. Frontend Component Relationships
 
 Fig 8. describes the relationships of frontend components.
 
-<img width="963" alt="스크린샷 2022-11-11 17 49 37" src="https://user-images.githubusercontent.com/86710785/201302425-8f6919df-6a6b-459f-8176-6cee4fc63698.png">
+<img width="838" alt="스크린샷 2022-11-26 11 35 35" src="https://user-images.githubusercontent.com/86710785/204069236-69708d3a-7c7b-4416-bdbd-08d143e31084.png">
 
 Fig 9. Frontend - Service Relationships
 
