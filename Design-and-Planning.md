@@ -4,7 +4,7 @@ Rev. 1.0 2022-10-28 - Initial version
 Rev. 1.1 2022-11-12 - Sprint 3 version   
 Rev. 1.2 2022-11-26 - Sprint 4 version
 * Changes
- * Edited System Architecture, View, Frontend Components by adding Hash Feed page
+ ** Edited System Architecture, View, Frontend Components by adding Hash Feed page
 
 ### SWPP2022 Team 6
 
