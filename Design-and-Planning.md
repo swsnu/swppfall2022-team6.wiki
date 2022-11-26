@@ -28,7 +28,7 @@ Fig 2 describes ER diagram of our model. Rectangles represent entities, diamond 
 ![NowSee_DB_diagram](https://user-images.githubusercontent.com/68627571/198752554-07cf6595-b861-4cb9-bdc7-4a1e768e3fbb.png)
 Fig 3. DB Diagram
 
-![Untitled 1](https://user-images.githubusercontent.com/68627571/198752575-bd4d4d34-7516-45d2-be84-d996ebb1a8f1.png)
+![relations](https://user-images.githubusercontent.com/69717995/204072469-d70621b6-25f4-44bc-840b-1a9d6053f721.png)
 Fig 4. Relation schema diagram
 
 Fig 3, 4 are the schema of our DB. Each rectangle represents an entity, and the following names stand for fields. The field type is specified next to the field name, and the underlined fields are primary keys, which should be unique. Lines between entities are relations, indicating the relationship is rather 1:1 or N:1. We created an additional entity for N:M relation (e.g. user_badge for N:M relation of user:badge).
