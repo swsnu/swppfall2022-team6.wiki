@@ -13,9 +13,10 @@ Yoonsang Lee <[lysianthus@snu.ac.kr](mailto:lysianthus@snu.ac.kr)>       Seoyoon
 
 ## System Architecture
 
-Fig 1. represents the overall model-view-controller architecture of NowSee. There are 6 models and 7 views. Views are composed of several subcomponents.
+Fig 1. represents the overall model-view-controller architecture of NowSee. There are 6 models and 8 views. Views are composed of several subcomponents.
 
-![MVC](https://user-images.githubusercontent.com/68627571/198752504-4ec5b007-aca9-4e9a-8b55-20602704de9a.png)
+![MVC](https://user-images.githubusercontent.com/70987936/204071896-f800164a-1513-45a8-b97f-7584d8235e33.jpeg)
+
 Fig 1. NowSee MVT architecture
 
 ### Model
@@ -34,7 +35,7 @@ Fig 3, 4 are the schema of our DB. Each rectangle represents an entity, and the 
 
 ### View
 
-![View-flow](https://user-images.githubusercontent.com/70987936/204071668-b5e7576f-1e1f-4b72-8048-ad8bc352575c.jpeg)
+![View-flow](https://user-images.githubusercontent.com/70987936/204071899-645ef0f7-f4b3-4f14-851f-5b0da13420e6.jpeg)
 
 Fig 5. View flow
 
