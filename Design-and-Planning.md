@@ -34,7 +34,8 @@ Fig 3, 4 are the schema of our DB. Each rectangle represents an entity, and the 
 
 ### View
 
-![View-flow](https://user-images.githubusercontent.com/68627571/198752601-6f318d61-49bd-4bc6-944b-804d7082520d.jpg)
+![View-flow](https://user-images.githubusercontent.com/70987936/204071668-b5e7576f-1e1f-4b72-8048-ad8bc352575c.jpeg)
+
 Fig 5. View flow
 
 1. Sign up page(`/signup`)
@@ -82,8 +83,8 @@ Fig 5. View flow
     - if user clicks `back` button, navigate to MyPage
 
 ### Controller
-<img width="400" alt="Untitled 2" src="https://user-images.githubusercontent.com/68627571/198752612-3d80d794-0fc3-40d3-9c99-7a94f8564f49.png">      
-    
+<img width="400" alt="스크린샷 2022-11-26 오후 1 00 33" src="https://user-images.githubusercontent.com/70987936/204071660-271b8227-5e10-459f-b50a-2dcafa78570b.png">
+
 Fig 6. Controller Architecture
 
 The controller design is shown at Fig 6. Each row represents an API call, with view at left and model at right. Arrow heading model represents http request and user inputs from view. Arrow heading view represents http response from model. API call will be described at design details in specific.
@@ -98,16 +99,16 @@ The controller design is shown at Fig 6. Each row represents an API call, with v
 |  | /user/signin | X | Sign in | X | X |
 |  | /user/signout | X | Sign out | X | X |
 |  | /user/:id | Get username and main badge | X | Put main badge | X |
-|  | /user/:id/loginstatus | Get login status of user | X | X | X |
 |  | /user/:id/badges | Get badge status of user | Post achieved badge | X | X |
 |  | /user/:id/radius | Get set user radius | X | Put user radius | X |
 |  | /user/:id/achievement | Get achievements of user | X | Put user achievement | X |
 |  | /user/:id/post | Get post list of specific user | X | X | X |
-|  | /user/:id/report (on discuss) | Get reports created by user | X | X | X |
+|  | /user/:id/report | Get reports created by user | X | X | X |
 | Report | /report | Get statistics of specific area | Create new report | X | X |
 | Post | /post | Get post list of specific area | Create new post | X | X |
 |  | /post/:id | Get context, reply list, hashtag of post | X | X | X |
 |  | /post/:id/chain | Get chain of post | X | X | X |
+|  | /post/:id/hashfeed | Get reply list, hashtag of post | X | X | X |
 | Hashtag | /hashtag | X | Create new hashtag of specific post | X | X |
 
 Table above describes RESTful API design of our service. Besides our API implemented by Django, we plan to use Kakao map API, Weather API, Photo Upload API and Vision ML API. Note that getting reports created by user is still on discussion to implement or not. Also tracking achievement of user will be conducted over every pages, so it will be called either in App or subcomponent. GET of /report and /post will be augmented with query parameters.
