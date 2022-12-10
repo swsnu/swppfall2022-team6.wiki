@@ -4,10 +4,10 @@
 Rev. 1.0 2022-10-13 - Initial version   
 Rev. 1.1 2022-10-28 - Sprint 2 version   
 Rev. 1.2 2022-11-12 - Sprint 3 version  
-Rev. 1.3 2022-11-26 - Sprint 4 version
+Rev. 1.3 2022-11-26 - Sprint 4 version   
+Rev. 1.4 2022-12-10 - Sprint 5 version
 * Changes  
 Edited User Scenarios to match the Hash Feed page  
-Added Hash Feed page to User Interface Requirements 
 
 ## Description
 
@@ -125,7 +125,7 @@ Students who are heading to school, families who are going on vacation, and empl
     Then user moves to Area Feed page of the clicked area
     
     Exceptions : Query is empty. No matching results were found.
-    Required Behaviour : Search should not be conducted and ‘Enter at least one word’ will be shown
+    Required Behaviour : Search should not be conducted and error will be shown
     
 - **Scenario : Set radius - Sprint 2**
     
@@ -157,7 +157,7 @@ Students who are heading to school, families who are going on vacation, and empl
     And user is at Area Feed page of the location of the user.
     
     Exceptions : User didn’t fill out the rating of weather.
-    Required Behaviour : User should remain at Report modal and ‘Fill out rating’ will be shown
+    Required Behaviour : User should remain at Report modal and error will be shown
 
 - **Scenario : Report area from NavBar - Sprint 4**
     
@@ -171,7 +171,7 @@ Students who are heading to school, families who are going on vacation, and empl
     And user is at Area Feed page of the location of the user.
     
     Exceptions : User didn’t fill out the rating of weather.
-    Required Behaviour : User should remain at Report modal and ‘Fill out rating’ will be shown
+    Required Behaviour : User should remain at Report modal and error will be shown
     
 - **Scenario : Add Post - Sprint 3, 4**
     
@@ -186,7 +186,7 @@ Students who are heading to school, families who are going on vacation, and empl
     Then user is on the same page
     
     Exceptions : Photo is not uploaded and text is empty.
-    Required Behaviour : User should remain in Post modal and ‘Post should not be empty’ will be shown
+    Required Behaviour : User should remain in Post modal and error’ will be shown
     
 - **Scenario : Add Reply - Sprint 3**
     
@@ -200,7 +200,7 @@ Students who are heading to school, families who are going on vacation, and empl
     And the original post is chained to the created post
     
     Exceptions : Photo is not uploaded and text is empty.
-    Required Behaviour : User should remain in Reply modal and ‘Post should not be empty’ will be shown
+    Required Behaviour : User should remain in Reply modal and error will be shown
     
 
 ### ****Feature : User can observe a specific area****
@@ -249,19 +249,11 @@ Students who are heading to school, families who are going on vacation, and empl
     
 - **Scenario : View recommended hashtags - Sprint 4**
     
-    Given user is on the Area Feed page of a specific area,
+    Given user is on the Area Feed or Hash Feed page of a specific area,
     Then user can see the feed,
     And recommended hashtags are shown above the feed,
     When user clicks a specific hashtag,
     Then user moves to Hash Feed page of specific hashtag
-
-- **Scenario : Filter posts via recommended hashtags - Sprint 4**
-    
-    Given user is on the Hash Feed page of a specific hashtag,
-    Then user can see the feed,
-    And recommended hashtags are shown above the feed,
-    When user clicks a specific hashtag,
-    Then only posts with the selected hashtag are shown on the feed
     
 - **Scenario : Filter posts via keyword - Sprint 3**
     
@@ -301,7 +293,6 @@ Students who are heading to school, families who are going on vacation, and empl
 - **Scenario : Earn badge - Sprint 5**
     
     Given user has fulfilled a condition of a certain badge,
-    Then the user can see an alert ‘<Badge Name> Achieved!’,
     When user moves to Badges page,
     Then user can see the obtained badge image
     
