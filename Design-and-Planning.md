@@ -30,17 +30,13 @@ Fig 2 describes ER diagram of our model. Rectangles represent entities, diamond 
 ![NowSee DB diagram](https://user-images.githubusercontent.com/68627571/206839831-8a501d65-d70f-4337-b503-7c32203c2cb7.png)    
 Fig 3. DB Diagram
 
-![relations (1)](https://user-images.githubusercontent.com/69717995/204072625-4f6208ed-89ef-4347-9df9-7b50befb6260.png)
-
-Fig 4. Relation schema diagram
-
-Fig 3, 4 are the schema of our DB. Each rectangle represents an entity, and the following names stand for fields. The field type is specified next to the field name, and the underlined fields are primary keys, which should be unique. Lines between entities are relations, indicating the relationship is rather 1:1 or N:1. We created an additional entity for N:M relation (e.g. user_badge for N:M relation of user:badge).
+Fig 3 is the schema of our DB. Each rectangle represents an entity, and the following names stand for fields. The field type is specified next to the field name, and the underlined fields are primary keys, which should be unique. Lines between entities are relations, indicating the relationship is rather 1:1 or N:1. We created an additional entity for N:M relation (e.g. user_badge for N:M relation of user:badge).
 
 ### View
 
 ![View-flow](https://user-images.githubusercontent.com/70987936/204071899-645ef0f7-f4b3-4f14-851f-5b0da13420e6.jpeg)
 
-Fig 5. View flow
+Fig 4. View flow
 
 1. Sign up page(`/signup`)
     - Sign up a new user
@@ -89,7 +85,7 @@ Fig 5. View flow
 ### Controller
 <img width="400" alt="스크린샷 2022-11-26 오후 1 00 33" src="https://user-images.githubusercontent.com/70987936/204071660-271b8227-5e10-459f-b50a-2dcafa78570b.png">
 
-Fig 6. Controller Architecture
+Fig 5. Controller Architecture
 
 The controller design is shown at Fig 6. Each row represents an API call, with view at left and model at right. Arrow heading model represents http request and user inputs from view. Arrow heading view represents http response from model. API call will be described at design details in specific.
 
@@ -123,9 +119,9 @@ Table above describes RESTful API design of our service. Besides our API impleme
 
 <img width="658" alt="스크린샷 2022-12-10 15 25 25" src="https://user-images.githubusercontent.com/86710785/206835600-69b38bd9-9943-49fb-8bb3-7d9ef713caf7.png">
 
-Fig 7. Frontend Components
+Fig 6. Frontend Components
 
-Fig 7. describes the frontend components, subcomponents, and services. The attributes and operations of each are listed in the fields. 
+Fig 6 describes the frontend components, subcomponents, and services. The attributes and operations of each are listed in the fields. 
 
 
 **Frontend Algorithms**
@@ -223,21 +219,21 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
 
 <img width="946" alt="스크린샷 2022-11-26 11 28 25" src="https://user-images.githubusercontent.com/86710785/204069242-54c7541b-1026-4401-8271-8dec115c1930.png">
 
-Fig 8. Frontend Component Relationships
+Fig 7. Frontend Component Relationships
 
-Fig 8. describes the relationships of frontend components.
+Fig 7 describes the relationships of frontend components.
 
 <img width="953" alt="스크린샷 2022-12-10 15 23 24" src="https://user-images.githubusercontent.com/86710785/206835617-6b6f1406-463c-474e-8633-8fff98c23f69.png">
 
-Fig 9. Frontend - Service Relationships
+Fig 8. Frontend - Service Relationships
 
-Fig 9. describes the relationships of frontend components and services.
+Fig 8 describes the relationships between frontend components and services.
 
 ## Implementation Plan
-
-Fig 10. Implementation Plan   
+  
 <img width="672" alt="스크린샷 2022-11-26 오후 12 39 33" src="https://user-images.githubusercontent.com/70987936/204071126-2307498e-6da1-4f44-b812-6e3a78e74077.png">
-    
+
+Fig 9. Implementation Plan 
 
 Implementation plan is divided in more specific at table below. We classified difficulty, estimated time for each feature and designated sprint and individual(s). To avoid unexpected situations, we assigned two individuals per feature and main person in charge. (이윤상, 문서윤), (임채은, 김민영) will be the assignment. When development of each component is completed, responsible navigations will also be implemented.
 
@@ -315,5 +311,5 @@ Since Cucumber automatically maps user stories into tests and provides testing w
 
 For integration testing, we will user Travis CI
 
-- Acceptance testing: Cucumber
+- Acceptance testing: Jest
 - Integration testing: Travis CI
