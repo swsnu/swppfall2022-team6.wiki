@@ -5,6 +5,9 @@ Rev. 1.1 2022-11-12 - Sprint 3 version
 Rev. 1.2 2022-11-26 - Sprint 4 version
 * Changes   
     Edited System Architecture, View, Frontend Components by adding Hash Feed page
+Rev. 1.3 2022-12-10 - Sprint 5 version
+* Changes   
+    Edited Model and DB Diagram by adding the location field, and Frontend Components by adding setUserMainBadge
 
 ### SWPP2022 Team 6
 
@@ -118,7 +121,7 @@ Table above describes RESTful API design of our service. Besides our API impleme
 
 **Frontend Components**
 
-<img width="675" alt="스크린샷 2022-11-26 11 15 54" src="https://user-images.githubusercontent.com/86710785/204069765-8efbc8cf-a786-4dbe-880f-d87cc9f153d8.png">
+<img width="658" alt="스크린샷 2022-12-10 15 25 25" src="https://user-images.githubusercontent.com/86710785/206835600-69b38bd9-9943-49fb-8bb3-7d9ef713caf7.png">
 
 Fig 7. Frontend Components
 
@@ -196,7 +199,7 @@ Fig 7. describes the frontend components, subcomponents, and services. The attri
     - signIn(email:string, password:string) ⇒ Promise<{status:number, reason:string}> : Call signin POST and return result
     - signOut() : Call signout POST
     - getUserById(id:number) ⇒ Promise<{userName:string, mainBadge:number}> : Call user/:id GET to get information of user
-    - setUserBadge(id:number) : Call user/:id PUT to change main badge
+    - setUserMainBadge(id:number) : Call user/:id/mainbadge POST to change main badge
     - getUserLoginStatus(id:number) : Call user/:id/GET to get login status of user
     - getUserBadges() ⇒ Promise<{badges:Badge[]}>: Call user/:id/badges GET to get full badges list of user
     - createUserBadge(id:number) : Call user/:id/badges POST to update achieved badge
@@ -224,7 +227,7 @@ Fig 8. Frontend Component Relationships
 
 Fig 8. describes the relationships of frontend components.
 
-<img width="838" alt="스크린샷 2022-11-26 11 35 35" src="https://user-images.githubusercontent.com/86710785/204069236-69708d3a-7c7b-4416-bdbd-08d143e31084.png">
+<img width="953" alt="스크린샷 2022-12-10 15 23 24" src="https://user-images.githubusercontent.com/86710785/206835617-6b6f1406-463c-474e-8633-8fff98c23f69.png">
 
 Fig 9. Frontend - Service Relationships
 
