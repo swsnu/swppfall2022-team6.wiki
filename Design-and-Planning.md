@@ -21,7 +21,7 @@ Fig 1. represents the overall model-view-controller architecture of NowSee. Ther
 Fig 1. NowSee MVT architecture
 
 ### Model
-![Untitled](https://user-images.githubusercontent.com/68627571/198752539-3c38692f-9f21-446f-9642-6ed6c00da620.png)
+<img width="1118" alt="ER Diagram" src="https://user-images.githubusercontent.com/68627571/206840263-e7bfe310-ae9d-48d8-85b1-e1e8a22c000c.png">
 
 Fig 2. ER Diagram
 
@@ -245,7 +245,7 @@ Implementation plan is divided in more specific at table below. We classified di
 | --- | --- | --- | --- | --- | --- | --- |
 | Main | Change Radius | 2 | 1 | 2 | 문서윤 | Usage of MUI Slider |
 | Map | Render Kakao map API and show clicked area | 3 | 4 | 2 | 문서윤 |  |
-| Statistics | Show graphs of reports | 3 | 5 | 2 | 이윤상 | Usage of PieChart and BarChart |
+| Statistics | Show graphs of reports | 3 | 5 | 2 | 이윤상, 문서윤 | Usage of PieChart and d3 |
 | Main | SearchBox | 5 | 5 | 3 | 문서윤  | Usage of Kakao Map Search API |
 | Post | Show context | 2 | 2 | 2 | 임채은  |  |
 | PostList | Map all posts and show sorted by time | 1 | 1 | 2 | 임채은  |  |
