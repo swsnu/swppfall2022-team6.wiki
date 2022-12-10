@@ -22,14 +22,16 @@ Fig 1. NowSee MVT architecture
 
 ### Model
 ![Untitled](https://user-images.githubusercontent.com/68627571/198752539-3c38692f-9f21-446f-9642-6ed6c00da620.png)
+
 Fig 2. ER Diagram
 
 Fig 2 describes ER diagram of our model. Rectangles represent entities, diamond shape represent relationship set, and the number next to the line represent mapping cardinality constraints (min..max). Attributes are listed in each entity, and attribute types are specified next to the name. Underlined attributes are primary keys.
 
-![NowSee_DB_diagram](https://user-images.githubusercontent.com/68627571/198752554-07cf6595-b861-4cb9-bdc7-4a1e768e3fbb.png)
+![NowSee DB diagram](https://user-images.githubusercontent.com/68627571/206839831-8a501d65-d70f-4337-b503-7c32203c2cb7.png)    
 Fig 3. DB Diagram
 
 ![relations (1)](https://user-images.githubusercontent.com/69717995/204072625-4f6208ed-89ef-4347-9df9-7b50befb6260.png)
+
 Fig 4. Relation schema diagram
 
 Fig 3, 4 are the schema of our DB. Each rectangle represents an entity, and the following names stand for fields. The field type is specified next to the field name, and the underlined fields are primary keys, which should be unique. Lines between entities are relations, indicating the relationship is rather 1:1 or N:1. We created an additional entity for N:M relation (e.g. user_badge for N:M relation of user:badge).
@@ -267,7 +269,8 @@ Implementation plan is divided in more specific at table below. We classified di
 | MyBadges | Change Main badge | 1 | 1 | 5 | 임채은 |  |
 | AreaFeed | Search hashtag to go to HashFeed | 1 | 1 | 5 | 이윤상 |  |
 | HashFeed | Display insightful map of HashFeed | 3 | 3 | 5 | 이윤상 |  |
-| - | Keep track of achievements | 4 | 5 | 5 | 문서윤 |  |
+| - | Style | 2 | 5 | 5 | 문서윤 |  |
+| - | Deploy | 5 | 5 | 5 | 문서윤, 이윤상 |  |
 
 **Possible Risks Associated with this Plan**
 
